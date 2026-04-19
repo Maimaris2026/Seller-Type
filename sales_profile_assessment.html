@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Profile Assessment — Knowledge</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1B2A4A;--navy-l:#263d6b;--teal:#1A7A6E;--teal-l:#E8F5F3;--teal-d:#085041;
+    --gold:#C9A84C;--gold-l:#FDF6E3;--gold-d:#854F0B;
+    --gray-bg:#F7F6F3;--gray-mid:#F1EFE8;--gray-text:#888780;
+    --white:#FFFFFF;--text:#1B2A4A;--text-s:#5a6a82;--border:rgba(27,42,74,0.12);
+    --r:12px;--rs:8px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--gray-bg);color:var(--text);min-height:100vh}
+  .app{max-width:640px;margin:0 auto;padding:1.5rem 1rem 3rem}
+  .screen{display:none}.screen.active{display:block}
+
+  .hero{background:var(--navy);border-radius:var(--r);padding:2.25rem 2rem;margin-bottom:1.25rem;color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:rgba(26,122,110,0.18);border-radius:50%}
+  .hero::after{content:'';position:absolute;bottom:-60px;left:-20px;width:160px;height:160px;background:rgba(201,168,76,0.1);border-radius:50%}
+  .hero-brand{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.75rem;position:relative;z-index:1}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;line-height:1.25;margin-bottom:.5rem;position:relative;z-index:1}
+  .hero p{font-size:13px;opacity:.75;position:relative;z-index:1}
+  .hero-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.5rem;position:relative;z-index:1}
+  .hchip{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:var(--rs);padding:.75rem .5rem;text-align:center}
+  .hchip-icon{font-size:20px;display:block;margin-bottom:3px}
+  .hchip-name{font-size:13px;font-weight:500;color:#fff}
+  .hchip-sub{font-size:11px;color:rgba(255,255,255,0.55);margin-top:2px}
+
+  .card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem}
+  .field-label{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--text-s);display:block;margin-bottom:8px}
+  input[type="text"],input[type="password"]{width:100%;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:var(--gray-bg);transition:border-color .2s;outline:none}
+  input:focus{border-color:var(--teal);background:#fff}
+
+  .btn{width:100%;padding:.9rem;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:all .18s;display:block;text-align:center}
+  .btn-navy{background:var(--navy);color:#fff;margin-top:.875rem}.btn-navy:hover{background:var(--navy-l)}
+  .btn-gold{background:var(--gold);color:var(--navy);margin-top:.875rem}.btn-gold:hover{background:#b8963d}
+  .link-btn{background:none;border:none;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text-s);cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:block;text-align:center;margin-top:.875rem}
+  .link-btn:hover{color:var(--navy)}
+
+  .prog-wrap{margin-bottom:1.25rem}
+  .prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-s);margin-bottom:6px;font-weight:500}
+  .prog-bar{height:3px;background:var(--border);border-radius:3px;overflow:hidden}
+  .prog-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .5s ease}
+
+  .sec-hdr{display:flex;align-items:center;gap:12px;padding:1rem 1.25rem;border-radius:var(--r);margin-bottom:1rem}
+  .sh-icon{font-size:22px;flex-shrink:0}.sh-title{font-size:14px;font-weight:600}.sh-sub{font-size:12px;opacity:.7;margin-top:1px}
+  .sec-h{background:var(--teal-l);color:var(--teal-d)}.sec-f{background:var(--gold-l);color:var(--gold-d)}.sec-g{background:var(--gray-mid);color:#444441}
+
+  .qcard{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:.625rem;transition:border-color .15s}
+  .qcard.answered{border-color:rgba(26,122,110,0.28)}
+  .qno{font-size:11px;color:var(--text-s);font-weight:500;margin-bottom:6px}
+  .qtxt{font-size:14px;line-height:1.55;margin-bottom:.875rem;color:var(--text)}
+  .scale{display:flex;gap:5px}
+  .sbtn{flex:1;height:40px;border:1.5px solid var(--border);border-radius:var(--rs);background:var(--gray-bg);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--text-s);transition:all .12s}
+  .sbtn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-l)}
+  .sel-h{background:var(--teal)!important;border-color:var(--teal)!important;color:#fff!important}
+  .sel-f{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--navy)!important}
+  .sel-g{background:var(--gray-text)!important;border-color:var(--gray-text)!important;color:#fff!important}
+  .slabels{display:flex;justify-content:space-between;font-size:10px;color:var(--text-s);margin-top:5px;padding:0 2px}
+
+  .nav{display:flex;gap:8px;margin-top:1rem}
+  .nbtn{flex:1;padding:.8rem;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--text);transition:all .15s}
+  .nbtn:hover{background:var(--gray-bg)}.nbtn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.nbtn.primary:hover{background:var(--navy-l)}
+  .nbtn:disabled{opacity:.3;cursor:not-allowed}
+
+  .warn{background:#FEF3CD;color:#856404;border:1px solid #FFEAA7;padding:.625rem 1rem;border-radius:var(--rs);font-size:13px;margin-top:.75rem;display:none}
+
+  .res-hero{background:var(--navy);border-radius:var(--r);padding:2rem;color:#fff;text-align:center;margin-bottom:1.25rem;position:relative;overflow:hidden}
+  .res-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:150px;height:150px;background:rgba(26,122,110,0.2);border-radius:50%}
+  .rh-for{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;margin-bottom:.375rem;position:relative;z-index:1}
+  .rh-name{font-size:16px;font-weight:500;opacity:.9;margin-bottom:.5rem;position:relative;z-index:1}
+  .rh-profile{font-family:'DM Serif Display',serif;font-size:26px;font-weight:400;margin-bottom:.375rem;position:relative;z-index:1}
+  .rh-sub{font-size:13px;opacity:.75;line-height:1.5;position:relative;z-index:1;max-width:380px;margin:0 auto}
+
+  .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem}
+  .scard{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-align:center}
+  .sc-icon{font-size:20px;margin-bottom:6px;display:block}
+  .sc-name{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-s);margin-bottom:4px}
+  .sc-score{font-size:24px;font-weight:600;color:var(--text)}
+  .sc-denom{font-size:13px;color:var(--text-s);font-weight:400}
+  .sc-level{font-size:11px;font-weight:500;margin-top:3px}
+  .sc-bar{height:3px;background:var(--border);border-radius:3px;margin-top:8px;overflow:hidden}
+  .sc-fill{height:100%;border-radius:3px;transition:width 1s ease .3s}
+
+  .panel-title{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-s);margin-bottom:.875rem}
+  .fb-item{display:flex;gap:10px;padding:.875rem;border-radius:var(--rs);margin-bottom:.5rem}
+  .fb-h{background:var(--teal-l)}.fb-f{background:var(--gold-l)}.fb-g{background:var(--gray-mid)}
+  .fb-icon{font-size:16px;flex-shrink:0;padding-top:1px}
+  .fb-title{font-size:13px;font-weight:600;margin-bottom:3px}
+  .fb-text{font-size:13px;line-height:1.5;color:var(--text-s)}
+
+  .prio-card{background:var(--gold-l);border:1px solid rgba(201,168,76,0.3);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem}
+  .prio-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--gold-d);margin-bottom:.375rem}
+  .prio-text{font-size:14px;color:#633806;line-height:1.6}
+
+  .share-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;text-align:center;margin-bottom:1rem}
+  .share-card p{font-size:13px;color:var(--text-s);margin-bottom:.875rem}
+  .share-btn{display:inline-block;padding:.7rem 1.5rem;background:var(--navy);color:#fff;border:none;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .18s}
+  .share-btn:hover{background:var(--navy-l)}.share-btn.sent{background:var(--teal);cursor:default}
+
+  .dash-hero{background:var(--navy);border-radius:var(--r);padding:1.5rem;color:#fff;margin-bottom:1.25rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+  .dh-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+  .dh-title{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400}
+  .dh-sub{font-size:13px;opacity:.65;margin-top:3px}
+  .clear-btn{background:none;border:1.5px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);font-family:'DM Sans',sans-serif;font-size:12px;padding:.4rem .75rem;border-radius:var(--rs);cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0}
+  .clear-btn:hover{border-color:rgba(255,255,255,0.5);color:#fff}
+
+  .tab-strip{display:flex;gap:4px;margin-bottom:1rem}
+  .tab{padding:.5rem 1rem;border-radius:var(--rs);font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--text-s);transition:all .15s}
+  .tab:hover{border-color:var(--navy);color:var(--navy)}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .tab-pane{display:none}.tab-pane.active{display:block}
+
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+  .stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-align:center}
+  .stat-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-s);margin-bottom:6px}
+  .stat-val{font-size:26px;font-weight:600;color:var(--text)}
+  .stat-sub{font-size:11px;color:var(--text-s);margin-top:3px}
+
+  .p-row{display:flex;align-items:center;gap:10px;padding:.75rem 1rem;background:var(--gray-bg);border-radius:var(--rs);margin-bottom:5px}
+  .p-name{font-size:14px;font-weight:500;min-width:100px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .p-badge{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;white-space:nowrap;flex-shrink:0}
+  .b-h{background:var(--teal-l);color:var(--teal-d)}.b-f{background:var(--gold-l);color:var(--gold-d)}.b-g{background:var(--gray-mid);color:#444441}
+  .p-bars{flex:1;display:flex;flex-direction:column;gap:3px}
+  .p-bar-row{display:flex;align-items:center;gap:5px}
+  .p-bar-lbl{font-size:10px;color:var(--text-s);width:14px}
+  .p-bar-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+  .p-bar-fill{height:100%;border-radius:3px}
+  .p-score{font-size:11px;color:var(--text-s);width:22px;text-align:right}
+
+  .empty{text-align:center;padding:3rem 1rem;color:var(--text-s);font-size:14px;line-height:1.7}
+  .footer{text-align:center;font-size:11px;color:var(--text-s);padding-top:1.5rem;opacity:.5}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- INTRO -->
+  <div id="s-intro" class="screen active">
+    <div class="hero">
+      <div class="hero-brand">Knowledge · Sales Assessment</div>
+      <h1>Ανακάλυψε το πωλησιακό σου προφίλ</h1>
+      <p>24 ερωτήσεις &middot; ~8 λεπτά &middot; Αποτελέσματα αμέσως</p>
+      <div class="hero-chips">
+        <div class="hchip"><span class="hchip-icon">🎯</span><div class="hchip-name">Hunter</div><div class="hchip-sub">Νέοι πελάτες</div></div>
+        <div class="hchip"><span class="hchip-icon">🌱</span><div class="hchip-name">Farmer</div><div class="hchip-sub">Ανάπτυξη σχέσεων</div></div>
+        <div class="hchip"><span class="hchip-icon">🤝</span><div class="hchip-name">Galatas</div><div class="hchip-sub">Εξυπηρέτηση</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <label class="field-label">Πώς σε λένε;</label>
+      <input type="text" id="name-input" placeholder="Γράψε το όνομά σου..." maxlength="40" autocomplete="off">
+      <p style="font-size:13px;color:var(--text-s);margin-top:.75rem;line-height:1.6">Βαθμολόγησε κάθε δήλωση από <strong>1</strong> (καθόλου) έως <strong>5</strong> (απόλυτα). Δεν υπάρχουν σωστές ή λανθασμένες απαντήσεις.</p>
+      <button class="btn btn-gold" onclick="startQ()">Ξεκινήστε &#8594;</button>
+    </div>
+    <button class="link-btn" onclick="goToDash()">Facilitator Dashboard &#8594;</button>
+    <div class="footer">Knowledge · maimaris@knowledgecy.com</div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="s-q" class="screen">
+    <div class="prog-wrap">
+      <div class="prog-top"><span id="prog-label">Ενότητα 1 από 3</span><span id="prog-name" style="color:var(--navy);font-weight:500"></span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+    </div>
+    <div id="q-area"></div>
+    <div class="warn" id="warn-msg">&#9888; Παρακαλώ απαντήστε σε όλες τις ερωτήσεις πριν συνεχίσετε.</div>
+    <div class="nav">
+      <button class="nbtn" id="btn-prev" onclick="goPrev()" disabled>&#8592; Πίσω</button>
+      <button class="nbtn primary" id="btn-next" onclick="goNext()">Επόμενο &#8594;</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="s-res" class="screen">
+    <div class="res-hero" id="res-hero"></div>
+    <div class="score-grid" id="score-grid"></div>
+    <div class="card">
+      <div class="panel-title">Γραφική αποτύπωση</div>
+      <div style="position:relative;height:220px"><canvas id="radarChart" role="img" aria-label="Radar chart αποτελεσμάτων Hunter Farmer Galatas"></canvas></div>
+    </div>
+    <div class="card" id="fb-panel"><div class="panel-title">Ανάλυση ανά προφίλ</div></div>
+    <div class="prio-card"><div class="prio-label">Προτεραιότητα ανάπτυξης</div><div class="prio-text" id="prio-txt"></div></div>
+    <div class="share-card">
+      <p>Μοιράσου τα αποτελέσματά σου με τον facilitator</p>
+      <button class="share-btn" id="share-btn" onclick="doShare()">&#8679;&nbsp; Αποστολή στο dashboard</button>
+    </div>
+    <button class="nbtn" style="width:100%;margin-top:.25rem" onclick="restartApp()">&#8635;&nbsp; Νέα αξιολόγηση</button>
+    <div class="footer" style="margin-top:1.25rem">Knowledge · Sales Profile Tool v3</div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="s-dash" class="screen">
+    <div class="dash-hero">
+      <div><div class="dh-label">Knowledge · Facilitator</div><div class="dh-title">Dashboard Ομάδας</div><div class="dh-sub">Αποτελέσματα σε real time</div></div>
+      <button class="clear-btn" onclick="clearData()">&#128465; Καθαρισμός</button>
+    </div>
+    <div id="dash-locked">
+      <div class="card">
+        <label class="field-label">Κωδικός facilitator</label>
+        <input type="password" id="pwd-input" placeholder="Εισάγετε κωδικό..." onkeydown="if(event.key==='Enter')checkPwd()">
+        <button class="btn btn-navy" onclick="checkPwd()">Είσοδος &#8594;</button>
+        <p id="pwd-err" style="color:#C0392B;font-size:13px;margin-top:.5rem;display:none">&#10005; Λάθος κωδικός.</p>
+      </div>
+    </div>
+    <div id="dash-open" style="display:none">
+      <div class="tab-strip">
+        <div class="tab active" onclick="switchTab('overview')">Σύνοψη</div>
+        <div class="tab" onclick="switchTab('list')">Λίστα</div>
+        <div class="tab" onclick="switchTab('chart')">Γράφημα</div>
+      </div>
+      <div class="tab-pane active" id="tab-overview"></div>
+      <div class="tab-pane" id="tab-list"></div>
+      <div class="tab-pane" id="tab-chart">
+        <div class="card"><div class="panel-title">Σκορ ανά συμμετέχοντα</div>
+          <div style="position:relative;height:300px"><canvas id="groupChart" role="img" aria-label="Ομαδικά αποτελέσματα"></canvas></div>
+        </div>
+      </div>
+    </div>
+    <button class="link-btn" onclick="show('s-intro')" style="margin-top:.5rem">&#8592; Πίσω στο ερωτηματολόγιο</button>
+    <div class="footer">Knowledge · maimaris@knowledgecy.com</div>
+  </div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const DASH_PWD='knowledge2024';
+const STORAGE_KEY='spt_knowledge_v3';
+const SECTIONS=[
+  {key:'h',label:'Hunter',icon:'🎯',cls:'sec-h',selCls:'sel-h',title:'Hunter — Απόκτηση Νέων Πελατών',
+   qs:['Αναζητώ ενεργά νέους πελάτες, ακόμα και χωρίς να μου ζητηθεί.',
+       'Κάνω cold calls / outreach χωρίς να με δυσκολεύει η πιθανή απόρριψη.',
+       'Αισθάνομαι ενέργεια και κίνητρο όταν κυνηγώ ένα νέο deal από την αρχή.',
+       'Δημιουργώ ευκαιρίες πώλησης εκεί που άλλοι δεν τις βλέπουν.',
+       'Πιέζω έξυπνα και επίμονα για κλείσιμο συμφωνίας χωρίς να χάνω τον πελάτη.',
+       'Δεν με επηρεάζει το «όχι» — το βλέπω ως βήμα προς το «ναι».',
+       'Προτιμώ να ανοίγω νέους λογαριασμούς από το να διαχειρίζομαι υπάρχοντες.',
+       'Παρακολουθώ τάσεις αγοράς για να εντοπίζω νέες ευκαιρίες έγκαιρα.']},
+  {key:'f',label:'Farmer',icon:'🌱',cls:'sec-f',selCls:'sel-f',title:'Farmer — Σχέσεις &amp; Ανάπτυξη Πελατών',
+   qs:['Χτίζω σχέσεις εμπιστοσύνης με τους πελάτες μου σε βάθος χρόνου.',
+       'Αναπτύσσω ενεργά τους λογαριασμούς μου μέσω upselling και cross-selling.',
+       'Βλέπω κάθε υπάρχοντα πελάτη ως μεγάλη ευκαιρία ανάπτυξης.',
+       'Σκέφτομαι στρατηγικά για το πώς μπορεί να εξελιχθεί κάθε συνεργασία.',
+       'Επανέρχομαι συστηματικά με νέες προτάσεις αξίας πριν μου ζητηθεί.',
+       'Κατανοώ σε βάθος τις επιχειρηματικές ανάγκες και τους στόχους του πελάτη.',
+       'Έχω υπομονή να ωριμάσω μια συνεργασία για να φτάσει σε υψηλότερο επίπεδο.',
+       'Χρησιμοποιώ δεδομένα και ιστορικό πελάτη για να προτείνω έξυπνες λύσεις.']},
+  {key:'g',label:'Galatas',icon:'🤝',cls:'sec-g',selCls:'sel-g',title:'Galatas — Εξυπηρέτηση &amp; Διατήρηση',
+   qs:['Δίνω πρώτη προτεραιότητα στην άμεση και ποιοτική εξυπηρέτηση των πελατών.',
+       'Ανταποκρίνομαι πολύ γρήγορα σε αιτήματα και ερωτήματα πελατών.',
+       'Οι πελάτες με εμπιστεύονται κυρίως για την αξιοπιστία και συνέπειά μου.',
+       'Προτιμώ να εξυπηρετώ παρά να πιέζω για επιπλέον πώληση.',
+       'Σπάνια παίρνω την πρωτοβουλία να προτείνω νέα προϊόντα ή υπηρεσίες.',
+       'Αποφεύγω να «ενοχλώ» τον πελάτη με εμπορικές προτάσεις.',
+       'Εστιάζω στο να κρατώ τον πελάτη ευχαριστημένο, όχι στο να αυξάνω τις πωλήσεις.',
+       'Νιώθω άνετα σε σταθερές, ρουτινιάρικες επαφές με πελάτες που ήδη γνωρίζω.']}
+];
+const FB={
+  h:{h:'Ισχυρό Hunter ένστικτο. Ανοίγεις αγορές, δημιουργείς pipeline και κλείνεις deals. Επικεντρώσου επίσης στο follow-up και retention.',
+     m:'Καλό επίπεδο Hunter. Βελτίωσε τεχνικές cold outreach και κλεισίματος.',
+     l:'Μέτριο Hunter. Εξάσκησε prospecting και αντοχή στην απόρριψη.',
+     w:'Χρειάζεσαι ανάπτυξη στο Hunter. Ξεκίνα με εβδομαδιαίες ασκήσεις cold outreach.'},
+  f:{h:'Εξαιρετικός Farmer. Αναπτύσσεις αξία και σχέσεις. Βεβαιώσου ότι δεν αφήνεις ευκαιρίες από αδράνεια.',
+     m:'Καλός Farmer. Ανέβασε πρωτοβουλία για upselling/cross-selling.',
+     l:'Μέτριο Farmer. Εξάσκησε στρατηγική ανάπτυξη λογαριασμών.',
+     w:'Χρειάζεσαι ανάπτυξη στο Farmer. Εστίασε στη μακροπρόθεσμη σκέψη.'},
+  g:{h:'Εξαιρετικά αξιόπιστος. Ανέπτυξε εμπορική πρωτοβουλία για να αξιοποιείς τις σχέσεις σου.',
+     m:'Καλό επίπεδο εξυπηρέτησης. Τόλμησε περισσότερες εμπορικές προτάσεις.',
+     l:'Μέτριο Galatas. Βελτίωσε ανταπόκριση και συνέπεια.',
+     w:'Χρειάζεσαι ανάπτυξη στην εξυπηρέτηση πελατών.'}
+};
+const PRIO={
+  h:'Η χαμηλότερη επίδοσή σου είναι στο Hunter. Εστίασε σε prospecting, αντοχή στην απόρριψη και τεχνικές κλεισίματος.',
+  f:'Η χαμηλότερη επίδοσή σου είναι στο Farmer. Ανέπτυξε τη στρατηγική ανάπτυξη λογαριασμών, upselling και cross-selling.',
+  g:'Η χαμηλότερη επίδοσή σου είναι στον Galatas. Επένδυσε στην ποιοτική εξυπηρέτηση, αξιοπιστία και ανταπόκριση.'
+};
+const SUBS={h:'Ανοίγεις αγορές, δημιουργείς ευκαιρίες και κλείνεις deals',f:'Χτίζεις σχέσεις εμπιστοσύνης και αναπτύσσεις αξία σε υπάρχοντες πελάτες',g:'Εξυπηρετείς αξιόπιστα και διατηρείς υψηλή ικανοποίηση πελατών'};
+const COLORS={h:'#1A7A6E',f:'#C9A84C',g:'#888780'};
+const ICONS={h:'🎯',f:'🌱',g:'🤝'};
+const NAMES={h:'Hunter',f:'Farmer',g:'Galatas'};
+
+let answers={},curSec=0,userName='',scores={h:0,f:0,g:0},radarInst=null,groupInst=null;
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function maxKey(){return['h','f','g'].reduce((a,b)=>scores[a]>=scores[b]?a:b);}
+function minKey(){return['h','f','g'].reduce((a,b)=>scores[a]<=scores[b]?a:b);}
+function getLevel(s){if(s>=32)return{txt:'Κυρίαρχο',c:'#085041'};if(s>=24)return{txt:'Δυνατό',c:'#854F0B'};if(s>=16)return{txt:'Μέτριο',c:'#5F5E5A'};return{txt:'Αδύνατο',c:'#C0392B'};}
+function getFb(k){const s=scores[k];return s>=32?FB[k].h:s>=24?FB[k].m:s>=16?FB[k].l:FB[k].w;}
+function getStored(){return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}
+
+function startQ(){userName=document.getElementById('name-input').value.trim()||'Συμμετέχων';answers={};curSec=0;show('s-q');renderSec();}
+function goToDash(){show('s-dash');}
+
+function renderSec(){
+  const sec=SECTIONS[curSec],doneQ=curSec*8;
+  document.getElementById('prog').style.width=Math.round(doneQ/24*100)+'%';
+  document.getElementById('prog-label').textContent='Ενότητα '+(curSec+1)+' από 3';
+  document.getElementById('prog-name').textContent=userName;
+  let html=`<div class="sec-hdr ${sec.cls}"><span class="sh-icon">${sec.icon}</span><div><div class="sh-title">${sec.title}</div><div class="sh-sub">Ερωτήσεις ${doneQ+1}–${doneQ+8} από 24</div></div></div>`;
+  sec.qs.forEach((q,i)=>{
+    const k=sec.key+'_'+i,sel=answers[k]||0;
+    let btns='';
+    for(let v=1;v<=5;v++) btns+=`<button class="sbtn${sel===v?' '+sec.selCls:''}" onclick="pick('${k}',${v},'${sec.selCls}')" data-q="${k}" data-v="${v}">${v}</button>`;
+    html+=`<div class="qcard${sel>0?' answered':''}" id="qc-${k}"><div class="qno">Ερώτηση ${doneQ+i+1}</div><div class="qtxt">${q}</div><div class="scale">${btns}</div><div class="slabels"><span>Καθόλου</span><span>Μέτρια</span><span>Απόλυτα</span></div></div>`;
+  });
+  document.getElementById('q-area').innerHTML=html;
+  document.getElementById('warn-msg').style.display='none';
+  document.getElementById('btn-prev').disabled=curSec===0;
+  document.getElementById('btn-next').textContent=curSec===2?'Δες τα αποτελέσματα →':'Επόμενο →';
+}
+
+function pick(k,v,selCls){
+  answers[k]=v;
+  document.querySelectorAll(`[data-q="${k}"]`).forEach(b=>{b.className='sbtn'+(parseInt(b.dataset.v)===v?' '+selCls:'');});
+  const c=document.getElementById('qc-'+k);if(c)c.classList.add('answered');
+}
+function allDone(){return SECTIONS[curSec].qs.every((_,i)=>answers[SECTIONS[curSec].key+'_'+i]);}
+function goNext(){if(!allDone()){document.getElementById('warn-msg').style.display='block';return;}document.getElementById('warn-msg').style.display='none';if(curSec<2){curSec++;renderSec();window.scrollTo(0,0);}else showResults();}
+function goPrev(){if(curSec>0){curSec--;renderSec();window.scrollTo(0,0);}}
+
+function calcScores(){['h','f','g'].forEach(k=>{scores[k]=SECTIONS.find(s=>s.key===k).qs.reduce((sum,_,i)=>sum+(answers[k+'_'+i]||0),0);});}
+
+function showResults(){
+  calcScores();
+  const mk=maxKey(),mnk=minKey();
+  document.getElementById('res-hero').innerHTML=`<div class="rh-for">Αποτελέσματα για</div><div class="rh-name">${userName}</div><div class="rh-profile">${ICONS[mk]} ${NAMES[mk]}</div><div class="rh-sub">${SUBS[mk]}</div>`;
+  const sg=document.getElementById('score-grid');sg.innerHTML='';
+  ['h','f','g'].forEach(k=>{const s=scores[k],pct=Math.round(s/40*100),lv=getLevel(s);sg.innerHTML+=`<div class="scard"><span class="sc-icon">${ICONS[k]}</span><div class="sc-name">${NAMES[k]}</div><div class="sc-score">${s}<span class="sc-denom">/40</span></div><div class="sc-level" style="color:${lv.c}">${pct}% · ${lv.txt}</div><div class="sc-bar"><div class="sc-fill" id="fill-${k}" style="width:0%;background:${COLORS[k]}"></div></div></div>`;});
+  setTimeout(()=>{['h','f','g'].forEach(k=>{const el=document.getElementById('fill-'+k);if(el)el.style.width=Math.round(scores[k]/40*100)+'%';});},100);
+  const fb=document.getElementById('fb-panel');fb.innerHTML='<div class="panel-title">Ανάλυση ανά προφίλ</div>';
+  ['h','f','g'].forEach(k=>{fb.innerHTML+=`<div class="fb-item fb-${k}"><span class="fb-icon">${ICONS[k]}</span><div><div class="fb-title">${NAMES[k]} — ${scores[k]}/40</div><div class="fb-text">${getFb(k)}</div></div></div>`;});
+  document.getElementById('prio-txt').textContent=PRIO[mnk];
+  const sb=document.getElementById('share-btn');sb.textContent='↑  Αποστολή στο dashboard';sb.className='share-btn';
+  if(radarInst)radarInst.destroy();
+  radarInst=new Chart(document.getElementById('radarChart'),{type:'radar',data:{labels:['Hunter','Farmer','Galatas'],datasets:[{label:'Σκορ',data:[scores.h,scores.f,scores.g],backgroundColor:'rgba(26,122,110,0.15)',borderColor:'#1A7A6E',borderWidth:2,pointBackgroundColor:'#1A7A6E',pointRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:40,ticks:{stepSize:10,font:{size:11},color:'#888780'},pointLabels:{font:{size:13,weight:'500'},color:'#1B2A4A'},grid:{color:'rgba(27,42,74,0.08)'},angleLines:{color:'rgba(27,42,74,0.08)'}}}}});
+  show('s-res');
+}
+
+function doShare(){
+  const stored=getStored(),idx=stored.findIndex(r=>r.name===userName);
+  const entry={name:userName,h:scores.h,f:scores.f,g:scores.g,ts:Date.now()};
+  if(idx>=0)stored[idx]=entry;else stored.push(entry);
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(stored));
+  const btn=document.getElementById('share-btn');btn.textContent='✓  Στάλθηκε!';btn.className='share-btn sent';
+}
+function restartApp(){answers={};curSec=0;show('s-intro');}
+
+function checkPwd(){
+  const val=document.getElementById('pwd-input').value,err=document.getElementById('pwd-err');
+  if(val===DASH_PWD){document.getElementById('dash-locked').style.display='none';document.getElementById('dash-open').style.display='block';renderDash();}
+  else{err.style.display='block';document.getElementById('pwd-input').value='';document.getElementById('pwd-input').focus();}
+}
+function renderDash(){renderOverview();renderList();renderGroupChart();}
+
+function renderOverview(){
+  const data=getStored(),el=document.getElementById('tab-overview');
+  if(!data.length){el.innerHTML='<div class="empty">Κανένα αποτέλεσμα ακόμα.<br>Οι συμμετέχοντες θα εμφανιστούν εδώ αφού στείλουν τα αποτελέσματά τους.</div>';return;}
+  const avg=k=>Math.round(data.reduce((s,r)=>s+r[k],0)/data.length);
+  const dom=data.map(r=>['h','f','g'].reduce((a,b)=>r[a]>=r[b]?a:b));
+  const cnt={h:dom.filter(x=>x==='h').length,f:dom.filter(x=>x==='f').length,g:dom.filter(x=>x==='g').length};
+  const dt=(['h','f','g'].reduce((a,b)=>cnt[a]>=cnt[b]?a:b));
+  el.innerHTML=`<div class="stat-row"><div class="stat-card"><div class="stat-lbl">Συμμετέχοντες</div><div class="stat-val">${data.length}</div></div><div class="stat-card"><div class="stat-lbl">Μ.Ο. Hunter</div><div class="stat-val">${avg('h')}</div><div class="stat-sub">από 40</div></div><div class="stat-card"><div class="stat-lbl">Μ.Ο. Farmer</div><div class="stat-val">${avg('f')}</div><div class="stat-sub">από 40</div></div></div><div class="stat-row"><div class="stat-card"><div class="stat-lbl">Μ.Ο. Galatas</div><div class="stat-val">${avg('g')}</div><div class="stat-sub">από 40</div></div><div class="stat-card"><div class="stat-lbl">${ICONS.h} Hunter</div><div class="stat-val">${cnt.h}</div><div class="stat-sub">κυρίαρχο</div></div><div class="stat-card"><div class="stat-lbl">${ICONS.f} Farmer</div><div class="stat-val">${cnt.f}</div><div class="stat-sub">κυρίαρχο</div></div></div><div class="card" style="text-align:center;background:var(--navy);color:#fff;margin-bottom:0"><div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.65;margin-bottom:.375rem">Κυρίαρχο προφίλ ομάδας</div><div style="font-size:22px;font-weight:600">${ICONS[dt]} ${NAMES[dt]}</div></div>`;
+}
+
+function renderList(){
+  const data=getStored(),el=document.getElementById('tab-list');
+  if(!data.length){el.innerHTML='<div class="empty">Κανένα αποτέλεσμα ακόμα.</div>';return;}
+  let html='';
+  data.forEach(r=>{const dom=['h','f','g'].reduce((a,b)=>r[a]>=r[b]?a:b);html+=`<div class="p-row"><div class="p-name">${r.name}</div><span class="p-badge b-${dom}">${ICONS[dom]} ${NAMES[dom]}</span><div class="p-bars">${['h','f','g'].map(k=>`<div class="p-bar-row"><span class="p-bar-lbl">${NAMES[k][0]}</span><div class="p-bar-track"><div class="p-bar-fill" style="width:${Math.round(r[k]/40*100)}%;background:${COLORS[k]}"></div></div><span class="p-score">${r[k]}</span></div>`).join('')}</div></div>`;});
+  el.innerHTML=html;
+}
+
+function renderGroupChart(){
+  const data=getStored();if(!data.length)return;
+  if(groupInst)groupInst.destroy();
+  groupInst=new Chart(document.getElementById('groupChart'),{type:'bar',data:{labels:data.map(r=>r.name.length>10?r.name.substring(0,10)+'…':r.name),datasets:[{label:'Hunter',data:data.map(r=>r.h),backgroundColor:'#1A7A6E',borderRadius:4},{label:'Farmer',data:data.map(r=>r.f),backgroundColor:'#C9A84C',borderRadius:4},{label:'Galatas',data:data.map(r=>r.g),backgroundColor:'#888780',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:12,font:{size:12}}}},scales:{y:{min:0,max:40,ticks:{stepSize:10}},x:{ticks:{autoSkip:false,maxRotation:35,font:{size:11}}}}}});
+}
+
+function switchTab(name){
+  const names=['overview','list','chart'];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===name));
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));
+  if(name==='chart')setTimeout(renderGroupChart,50);
+}
+
+function clearData(){if(confirm('Διαγραφή ΟΛΩΝ των αποτελεσμάτων; Η ενέργεια δεν αναιρείται.')){localStorage.removeItem(STORAGE_KEY);renderDash();}}
+</script>
+</body>
+</html>
